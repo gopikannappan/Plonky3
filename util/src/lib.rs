@@ -959,6 +959,18 @@ mod tests {
     use super::*;
 
     #[test]
+    fn test_indices_arr() {
+        // Each entry is its own index: keccak-air builds its column map from this array.
+        assert_eq!(indices_arr::<0>(), [0; 0]);
+        assert_eq!(indices_arr::<1>(), [0]);
+        assert_eq!(indices_arr::<5>(), [0, 1, 2, 3, 4]);
+
+        // The same array when the function is evaluated at compile time.
+        const INDICES: [usize; 3] = indices_arr::<3>();
+        assert_eq!(INDICES, [0, 1, 2]);
+    }
+
+    #[test]
     fn test_reverse_bits_len() {
         assert_eq!(reverse_bits_len(0b0000000000, 10), 0b0000000000);
         assert_eq!(reverse_bits_len(0b0000000001, 10), 0b1000000000);
